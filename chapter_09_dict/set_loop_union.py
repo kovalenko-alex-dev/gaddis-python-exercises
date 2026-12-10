@@ -26,3 +26,16 @@ all_clients = jan | feb
 print('New:', sorted(new_clients))
 print('Total unique:', len(all_clients))
 print('Report:', sorted(all_clients))
+
+#Senior-вариант: блок 1
+jan_raw = ['Ann@mail.com', ' bob@mail.com', 'Cid@mail.com ', 'ann@mail.com']
+feb_raw = ['BOB@mail.com', 'dan@mail.com', 'Eve@mail.com', 'dan@mail.com']
+
+def clean(emails):
+    return {e.strip().lower() for e in emails}
+
+jan, feb = clean(jan_raw), clean(feb_raw)
+new_clients = feb - jan
+all_clients = jan | feb
+print('New:', sorted(new_clients))
+print('Total unique:', len(all_clients))
